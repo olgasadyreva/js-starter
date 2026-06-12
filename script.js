@@ -2,37 +2,71 @@
 
 const appData = {
   title: "",
-  screens: "",
+  screens: [],
   screenPrice: 0,
   adaptive: true,
-  service1: "",
-  service2: "",
+  services: {},
   fullPrice: 0,
   allServicePrices: 0,
   servicePercentPrice: 0,
   roolback: 10,
-	start: function() {
-		appData.asking();
-		appData.allServicePrices = appData.getAllServicePrices();
-		appData.fullPrice = appData.getFullPrice();
-		appData.servicePercentPrice = appData.getServicePercentPrices();
-		appData.logger();
-	},
+  start: function () {
+    appData.asking();
+    appData.addPrices();
+    appData.getFullPrice();
+    appData.getServicePercentPrices();
+    appData.logger();
+  },
   asking: function () {
-    appData.title = prompt("Как называется ваш проект?", "Калькулятор верстки");
-    appData.screens = prompt(
-      "Какие типы экранов нужно разработать?",
-      "Простые, Сложные, Интерактивные",
-    );
-
     do {
-      appData.screenPrice = prompt("Сколько будет стоить данная работа?");
-    } while (!appData.isNumber(appData.screenPrice));
+      appData.title = prompt("Как называется ваш проект?");
+    } while (!appData.isValidString(appData.title));
 
-    appData.adaptive = !!prompt("Нужен ли адаптив на сайте?");
+    for (let i = 0; i < 2; i++) {
+      let price = 0;
+      let name = "";
+      do {
+        name = prompt("Какие типы экранов нужно разработать?");
+      } while (!appData.isValidString(name));
+
+      do {
+        price = prompt("Сколько будет стоить данная работа?");
+      } while (!appData.isNumber(price));
+
+      appData.screens.push({ id: i, name: name, price: price });
+    }
+
+    for (let i = 0; i < 2; i++) {
+      let servicePrice = 0;
+      let name = "";
+      do {
+        name = prompt("Какой дополнительный тип услуги нужен?");
+      } while (!appData.isValidString(name));
+
+      do {
+        servicePrice = prompt("Сколько это будет стоить?");
+      } while (!appData.isNumber(servicePrice));
+
+      appData.services[name] = +servicePrice;
+    }
+
+    appData.adaptive = confirm("Нужен ли адаптив на сайте?");
+  },
+  addPrices: function () {
+    for (let screen of appData.screens) {
+      appData.screenPrice += +screen.price;
+    }
+
+    for (let key in appData.services) {
+      appData.allServicePrices += appData.services[key];
+    }
   },
   isNumber: function (num) {
     return !isNaN(parseFloat(num)) && isFinite(num);
+  },
+  isValidString: function (value) {
+    const str = String(value);
+    return /[A-Za-zА-Яа-я]/.test(str) && /^[A-Za-zА-Яа-я0-9\s]+$/.test(str);
   },
   getRollbackMessage: function (price) {
     switch (true) {
@@ -49,29 +83,9 @@ const appData = {
         return "Что то пошло не так";
     }
   },
-  getAllServicePrices: function () {
-    let sum = 0;
 
-    for (let i = 0; i < 2; i++) {
-      let servicePrice;
-
-      if (i === 0) {
-        appData.service1 = prompt("Какой дополнительный тип услуги нужен?");
-      } else if (i === 1) {
-        appData.service2 = prompt("Какой дополнительный тип услуги нужен?");
-      }
-
-      do {
-        servicePrice = prompt("Сколько это будет стоить?");
-      } while (!appData.isNumber(servicePrice));
-
-      sum += +servicePrice;
-    }
-
-    return sum;
-  },
   getFullPrice: function () {
-    return +appData.screenPrice + appData.allServicePrices;
+    appData.fullPrice = +appData.screenPrice + appData.allServicePrices;
   },
   getTitle: function () {
     return appData.title
@@ -82,14 +96,15 @@ const appData = {
   },
 
   getServicePercentPrices: function () {
-    return Math.ceil(
+    appData.servicePercentPrice = Math.ceil(
       appData.fullPrice - appData.fullPrice * (appData.roolback / 100),
     );
   },
-	logger: function () {
-		for(let key in appData)
-		console.log('Ключ:' + key + '; значение: ' +appData[key]);
-	}
+  logger: function () {
+    console.log(appData.fullPrice);
+    console.log(appData.servicePercentPrice);
+    console.log(appData.screens);
+  },
 };
 
 appData.start();
