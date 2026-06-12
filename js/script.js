@@ -1,5 +1,27 @@
 "use sctrict";
 
+const title = document.getElementsByTagName('h1')[0];
+
+const handlerBtns = document.getElementsByClassName('handler_btn');
+
+const btnAdd = document.querySelector('.screen-btn');
+
+const otherItemsPercent = document.querySelectorAll('.other-items.percent');
+const otherItemsNumber = document.querySelectorAll('.other-items.number');
+
+const inputTypeRange = document.querySelector('.rollback input[type="range"]');
+
+const spanRangeValue = document.querySelector('.rollback span.range-value');
+
+const totalInputs = document.getElementsByClassName('total-input');
+// console.log(totalInputs);
+
+[...totalInputs].forEach(input => {
+	console.log(input);
+});
+
+let screens = document.querySelectorAll('.screen');
+
 const appData = {
   title: "",
   screens: [],
@@ -107,4 +129,13 @@ const appData = {
   },
 };
 
-appData.start();
+// appData.start();
+
+console.log(title);
+console.log(handlerBtns);
+console.log(btnAdd);
+console.log(otherItemsPercent);
+console.log(otherItemsNumber);
+console.log(inputTypeRange);
+console.log(spanRangeValue);
+console.log(screens);
