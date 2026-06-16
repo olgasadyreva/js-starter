@@ -141,3 +141,14 @@ button {
         background-color: lighten($color: #A52A2A, $amount: 5%)
     }
 }
+
+button:disabled,
+button[disabled],
+button[disabled="true"],
+button[disabled="disabled"] {
+    background-color: grey !important;
+    color: #fff !important;
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+}
+
